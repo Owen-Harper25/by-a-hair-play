@@ -142,17 +142,21 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 			loaded: 0,
 			done: false,
 		};
-		const download = file === 'index.wasm'
-			? fetch('index.wasm.gzip.bin').then((compressed) => {
-				if (!compressed.ok) return compressed;
-				return new Response(compressed.body.pipeThrough(new DecompressionStream('gzip')), {
-					headers: {
-						'Content-Type': 'application/wasm',
-						'Content-Length': String(fileSize),
-					},
-				});
-			})
-			: fetch(file === 'index.pck' ? 'index.pck?v=9a2d26bf0a14' : file);
+		const loadingWasm = file === 'index.wasm';
+		const canDecompress = loadingWasm && typeof DecompressionStream === 'function';
+		let url = file === 'index.pck' ? 'index.pck?v=9553dd621858' : file;
+		if (canDecompress) url = 'index.wasm.gzip.bin';
+		const download = fetch(url).then((response) => {
+			if (!loadingWasm || !response.ok) return response;
+			const body = canDecompress
+				? response.body.pipeThrough(new DecompressionStream('gzip')) : response.body;
+			return new Response(body, {
+				headers: {
+					'Content-Type': 'application/wasm',
+					'Content-Length': String(fileSize),
+				},
+			});
+		});
 		return download.then(function (response) {
 			if (!response.ok) {
 				return Promise.reject(new Error(`Failed loading file '${file}'`));
