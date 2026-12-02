@@ -152,7 +152,7 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 					},
 				});
 			})
-			: fetch(file === 'index.pck' ? 'index.pck?v=f33c2a51651c' : file);
+			: fetch(file === 'index.pck' ? 'index.pck?v=9a2d26bf0a14' : file);
 		return download.then(function (response) {
 			if (!response.ok) {
 				return Promise.reject(new Error(`Failed loading file '${file}'`));
