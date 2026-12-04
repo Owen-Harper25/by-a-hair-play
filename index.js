@@ -144,7 +144,7 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 		};
 		const loadingWasm = file === 'index.wasm';
 		const canDecompress = loadingWasm && typeof DecompressionStream === 'function';
-		let url = file === 'index.pck' ? 'index.pck?v=b2cfb8bd1a12' : file;
+		let url = file === 'index.pck' ? 'index.pck?v=1af86db73688' : file;
 		if (canDecompress) url = 'index.wasm.gzip.bin';
 		const download = fetch(url).then((response) => {
 			if (!loadingWasm || !response.ok) return response;
